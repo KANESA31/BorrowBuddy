@@ -1,0 +1,296 @@
+
+/* GLOBAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #FFFFFF;
+    color: #14213D;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #FFFFFF;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(20, 33, 61, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #14213D;
+}
+
+.logo span,
+.footer-logo span {
+    color: #10B981;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #14213D;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #10B981;
+}
+
+/* DETAILS CONTAINER */
+
+.details-container {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #14213D;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #10B981;
+}
+
+/* DETAILS CARD */
+
+.details-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    background: #FFFFFF;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(20, 33, 61, 0.08);
+}
+
+.image-section {
+    width: 100%;
+    min-height: 350px;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* ITEM INFORMATION */
+
+.information-section {
+    padding: 10px 0;
+}
+
+.category-label {
+    display: inline-block;
+    background: #ECFDF5;
+    color: #14213D;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.information-section h1 {
+    font-size: 32px;
+    margin: 18px 0;
+    color: #14213D;
+}
+
+.description {
+    color: #14213D;
+    opacity: 0.7;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* DETAILS ROW */
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(20, 33, 61, 0.12);
+    font-size: 14px;
+}
+
+.detail-row span {
+    color: #14213D;
+    opacity: 0.7;
+}
+
+.detail-row strong {
+    text-align: right;
+    color: #14213D;
+}
+
+/* OWNER SECTION */
+
+.owner-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #ECFDF5;
+    border-radius: 12px;
+}
+
+.owner-section h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+    color: #14213D;
+}
+
+.owner-section p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #14213D;
+}
+
+.owner-section small {
+    display: block;
+    margin-top: 7px;
+    color: #14213D;
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+/* BORROW BUTTON */
+
+.borrow-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #10B981;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.borrow-button:hover:not(:disabled) {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.borrow-button:disabled {
+    background: #14213D;
+    opacity: 0.45;
+    color: #FFFFFF;
+    cursor: not-allowed;
+}
+
+.demo-note {
+    color: #14213D;
+    opacity: 0.65;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #14213D;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 70px;
+}
+
+.footer-logo {
+    color: #FFFFFF;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #FFFFFF;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    .details-card {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .image-section img {
+        max-height: 400px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .details-container {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .details-card {
+        padding: 20px;
+    }
+
+    .information-section h1 {
+        font-size: 25px;
+    }
+
+    .image-section,
+    .image-section img {
+        min-height: 230px;
+    }
+
+    .detail-row {
+        font-size: 12px;
+    }
+}

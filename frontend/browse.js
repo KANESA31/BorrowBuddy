@@ -106,16 +106,20 @@ const items = [
 // Selected sample items are marked unavailable for demonstration.
 const unavailableItems = [3, 13, 19, 28, 35, 42, 49, 56, 63, 70, 77, 84];
 
+// HTML elements
 const itemsContainer = document.getElementById("itemsContainer");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const itemCount = document.getElementById("itemCount");
 const noResults = document.getElementById("noResults");
 
+// DISPLAY ITEMS
 function displayItems(itemList) {
+
     itemsContainer.innerHTML = "";
 
-    itemCount.textContent = `Showing ${itemList.length} of ${items.length} items`;
+    itemCount.textContent =
+        `Showing ${itemList.length} of ${items.length} items`;
 
     if (itemList.length === 0) {
         noResults.style.display = "block";
@@ -125,44 +129,68 @@ function displayItems(itemList) {
     noResults.style.display = "none";
 
     itemList.forEach(function(item) {
+
         const originalIndex = items.indexOf(item);
         const isAvailable = !unavailableItems.includes(originalIndex);
 
         const card = document.createElement("div");
         card.className = "item-card";
 
+        // ITEM IMAGE
         const image = document.createElement("img");
         image.src = item.image;
         image.alt = item.name;
         image.loading = "lazy";
+
         image.onerror = function() {
             image.style.display = "none";
         };
 
+        // ITEM DETAILS CONTAINER
         const details = document.createElement("div");
         details.className = "item-details";
 
+        // ITEM NAME
         const name = document.createElement("h3");
         name.textContent = item.name;
 
+        // CATEGORY
         const category = document.createElement("span");
         category.className = "item-category";
         category.textContent = item.category;
 
+        // DESCRIPTION
         const description = document.createElement("p");
         description.textContent = item.description;
 
+        // LOCATION
         const location = document.createElement("p");
         location.className = "item-location";
         location.textContent = "📍 " + item.location;
 
+        // AVAILABILITY STATUS
         const status = document.createElement("span");
         status.className = isAvailable ? "available" : "unavailable";
-        status.textContent = isAvailable ? "Available" : "Currently Borrowed";
+        status.textContent = isAvailable
+            ? "Available"
+            : "Currently Borrowed";
 
+        // VIEW DETAILS BUTTON
+        const detailsButton = document.createElement("button");
+        detailsButton.className = "borrow-btn";
+        detailsButton.textContent = "View Details";
+
+        detailsButton.addEventListener("click", function() {
+            openItemDetails(item);
+        });
+
+        // BORROW BUTTON
         const borrowButton = document.createElement("button");
         borrowButton.className = "borrow-btn";
-        borrowButton.textContent = isAvailable ? "Borrow Now" : "Unavailable";
+        borrowButton.textContent = isAvailable
+            ? "Borrow Now"
+            : "Unavailable";
+
         borrowButton.disabled = !isAvailable;
 
         if (isAvailable) {
@@ -171,11 +199,13 @@ function displayItems(itemList) {
             });
         }
 
+        // ADD ELEMENTS
         details.appendChild(name);
         details.appendChild(category);
         details.appendChild(description);
         details.appendChild(location);
         details.appendChild(status);
+        details.appendChild(detailsButton);
         details.appendChild(borrowButton);
 
         card.appendChild(image);
@@ -185,11 +215,14 @@ function displayItems(itemList) {
     });
 }
 
+// SEARCH AND CATEGORY FILTER
 function filterItems() {
+
     const searchText = searchInput.value.toLowerCase().trim();
     const selectedCategory = categoryFilter.value;
 
     const filteredItems = items.filter(function(item) {
+
         const matchesSearch =
             item.name.toLowerCase().includes(searchText) ||
             item.description.toLowerCase().includes(searchText) ||
@@ -205,14 +238,47 @@ function filterItems() {
     displayItems(filteredItems);
 }
 
+// OPEN ITEM DETAILS PAGE
+function openItemDetails(item) {
+
+    const itemIndex = items.indexOf(item);
+
+    if (itemIndex === -1) {
+        alert("Item not found!");
+        return;
+    }
+
+    const status = unavailableItems.includes(itemIndex)
+        ? "Unavailable"
+        : "Available";
+
+    // Send item information to the details page
+    const params = new URLSearchParams({
+        name: item.name,
+        category: item.category,
+        description: item.description,
+        location: item.location,
+        image: item.image,
+        status: status
+    });
+
+    // Open item-details.html
+    window.location.href =
+        "item-details.html?" + params.toString();
+}
+
+// BORROW ITEM (DEMO ONLY)
 function borrowItem(itemName) {
+
     alert(
         "You selected: " + itemName +
         "\n\nLogin and borrowing functionality will be connected after backend integration."
     );
 }
 
+// EVENT LISTENERS
 searchInput.addEventListener("input", filterItems);
 categoryFilter.addEventListener("change", filterItems);
 
+// DISPLAY ALL ITEMS WHEN PAGE LOADS
 displayItems(items);
