@@ -1,0 +1,572 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+:root {
+    --primary: #14213D;
+    --secondary: #10B981;
+    --secondary-dark: #059669;
+    --accent: #6EE7B7;
+    --white: #FFFFFF;
+    --soft-mint: #ECFDF5;
+    --text: #14213D;
+
+    --shadow: 0 15px 40px rgba(20, 33, 61, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: var(--white);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. MAIN LAYOUT
+========================================= */
+
+.register-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+}
+
+
+/* =========================================
+   3. LEFT VISUAL SECTION
+========================================= */
+
+.visual-section {
+    background: var(--soft-mint);
+    padding: 35px 7%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.visual-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.logo {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+
+/* =========================================
+   4. INTRO TEXT
+========================================= */
+
+.small-tag {
+    display: inline-block;
+    color: var(--secondary-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 15px;
+}
+
+.intro-text h1 {
+    color: var(--primary);
+    font-size: clamp(28px, 3vw, 43px);
+    line-height: 1.35;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.intro-text h1 span {
+    display: block;
+    color: var(--secondary-dark);
+}
+
+.intro-text p {
+    color: var(--primary);
+    opacity: 0.8;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   5. IMAGE COLLAGE
+========================================= */
+
+.image-collage {
+    height: 340px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 13px;
+    position: relative;
+}
+
+.image-card,
+.small-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+}
+
+.image-card img,
+.small-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.image-card:hover img,
+.small-image:hover img {
+    transform: scale(1.07);
+}
+
+.main-image {
+    grid-row: 1 / 3;
+}
+
+.main-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 45%,
+        rgba(20, 33, 61, 0.75)
+    );
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.image-caption span {
+    display: inline-flex;
+    background: var(--secondary);
+    color: var(--primary);
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin-right: 7px;
+    font-size: 10px;
+}
+
+.image-two {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.image-three {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.image-four {
+    display: none;
+}
+
+
+/* Floating image labels */
+
+.floating-label {
+    position: absolute;
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--primary);
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+}
+
+.floating-label span {
+    margin-right: 5px;
+}
+
+
+/* =========================================
+   6. BOTTOM MESSAGE
+========================================= */
+
+.bottom-message {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.message-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--primary);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.bottom-message h3 {
+    font-size: 14px;
+    color: var(--primary);
+}
+
+.bottom-message p {
+    color: var(--primary);
+    opacity: 0.7;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   7. RIGHT FORM SECTION
+========================================= */
+
+.form-section {
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 9%;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.form-top {
+    margin-bottom: 30px;
+}
+
+.welcome-label {
+    color: var(--secondary-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.form-top h2 {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.form-top p {
+    color: var(--primary);
+    opacity: 0.7;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. INPUT FIELDS
+========================================= */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #DDE5E3;
+    border-radius: 9px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: var(--primary);
+    background: var(--white);
+    transition: 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.10);
+}
+
+.input-group input::placeholder {
+    color: #9CA3AF;
+}
+
+.input-group small {
+    display: block;
+    font-size: 10px;
+    color: #64748B;
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   9. PASSWORD VISIBILITY
+========================================= */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--secondary-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   10. TERMS AND CONDITIONS
+========================================= */
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 22px 0;
+}
+
+.terms input {
+    accent-color: var(--secondary);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.terms label {
+    color: var(--primary);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   11. CREATE ACCOUNT BUTTON
+========================================= */
+
+.create-btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.create-btn span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+.create-btn:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.18);
+}
+
+
+/* =========================================
+   12. FORM MESSAGES
+========================================= */
+
+.message {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 13px;
+    font-weight: 500;
+}
+
+.message.success {
+    color: var(--secondary-dark);
+}
+
+.message.error {
+    color: #DC2626;
+}
+
+
+/* =========================================
+   13. LOGIN LINK
+========================================= */
+
+.login-link {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.login-link a {
+    color: var(--secondary-dark);
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 45px;
+    padding-top: 18px;
+    border-top: 1px solid #E5E7EB;
+    font-size: 10px;
+    color: #64748B;
+}
+
+.form-footer a {
+    color: var(--secondary-dark);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 950px) {
+
+    .register-page {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-section {
+        padding: 35px 7%;
+    }
+
+    .visual-content {
+        max-width: 650px;
+    }
+
+    .logo {
+        margin-bottom: 30px;
+    }
+
+    .image-collage {
+        height: 330px;
+    }
+
+    .form-section {
+        padding: 55px 7%;
+    }
+
+    .form-container {
+        max-width: 520px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .visual-section {
+        padding: 25px 6%;
+    }
+
+    .logo {
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+
+    .intro-text h1 {
+        font-size: 29px;
+    }
+
+    .intro-text p {
+        font-size: 12px;
+    }
+
+    .image-collage {
+        height: 270px;
+        gap: 9px;
+    }
+
+    .image-caption {
+        left: 10px;
+        bottom: 12px;
+        font-size: 10px;
+    }
+
+    .floating-label {
+        font-size: 9px;
+        padding: 7px;
+    }
+
+    .bottom-message {
+        margin-top: 18px;
+    }
+
+    .form-section {
+        padding: 45px 7%;
+    }
+
+    .form-top h2 {
+        font-size: 26px;
+    }
+
+    .form-footer {
+        font-size: 9px;
+    }
+}
