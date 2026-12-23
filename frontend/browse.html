@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Items | BorrowBuddy</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="browse.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                Borrow<span>Buddy</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="browse.html" class="active">Explore</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="index.html#about">About</a>
+            </nav>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="signup-btn">Get Started</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+
+        <div class="header-content">
+            <span class="eyebrow">BORROW SMARTER • LIVE BETTER</span>
+
+            <h1>Explore What You <span>Need</span></h1>
+
+            <p>
+                Discover useful items shared by people around you.
+                Borrow what you need and share what you have.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- EXPLORE SECTION -->
+    <main class="explore-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">MARKETPLACE</span>
+                <h2>Find Your Next Borrow</h2>
+                <p>Search through items available in your community.</p>
+            </div>
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="filter-container">
+
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search laptops, books, cameras..."
+                    autocomplete="off"
+                >
+            </div>
+
+
+            <div class="category-filter">
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Technology">Tech Essentials</option>
+                    <option value="Books">Knowledge Corner</option>
+                    <option value="Photography">Capture Moments</option>
+                    <option value="Tools">Tools & Equipment</option>
+                    <option value="Sports">Sports & Fitness</option>
+                    <option value="Lifestyle">Everyday Living</option>
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- ITEM COUNT -->
+        <div class="results-header">
+            <p id="itemCount">Loading items...</p>
+            <span class="results-note">Community shared items</span>
+        </div>
+
+
+        <!-- ITEMS WILL BE GENERATED USING JAVASCRIPT -->
+        <div class="items-container" id="itemsContainer">
+        </div>
+
+
+        <!-- NO RESULTS MESSAGE -->
+        <div id="noResults" class="no-results" style="display: none;">
+
+            <div class="empty-icon">🔍</div>
+
+            <h3>No Items Found</h3>
+
+            <p>
+                We couldn't find any matching items.
+                Try another search or select a different category.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="share-section">
+
+        <div class="share-content">
+
+            <div>
+                <span class="section-label">BE PART OF THE COMMUNITY</span>
+
+                <h2>Have Something Others Can Borrow?</h2>
+
+                <p>
+                    Share your unused items and help someone save money.
+                    Small sharing habits can make a big difference.
+                </p>
+            </div>
+
+            <a href="register.html" class="share-btn">
+                Start Sharing
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo">
+                    Borrow<span>Buddy</span>
+                </a>
+
+                <p>
+                    Borrow what you need. Lend what you don't.
+                    Building a smarter sharing community.
+                </p>
+            </div>
+
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="browse.html">Explore Items</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="index.html#about">About Us</a>
+            </div>
+
+
+            <div class="footer-links">
+                <h3>Categories</h3>
+
+                <a href="browse.html">Technology</a>
+                <a href="browse.html">Books</a>
+                <a href="browse.html">Photography</a>
+                <a href="browse.html">Sports & Fitness</a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2026 BorrowBuddy All rights reserved.</p>
+            <p>Share More. Spend Less. Live Smarter. 💚</p>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="browse.js"></script>
+
+</body>
+</html>
